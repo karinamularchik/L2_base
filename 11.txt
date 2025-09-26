@@ -1,0 +1,6 @@
+function domainName(url) {
+   url = url.replace('http://', '').replace('https://', '').replace('www.', '');
+  const host = url.split('/')[0];
+  return host.split('.')[0];
+}
+

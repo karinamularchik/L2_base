@@ -1,0 +1,10 @@
+function hexStringToRGB(hexString) {
+  const clean = hexString.replace('#', '');
+  const rHex = clean.slice(0, 2); 
+  const gHex = clean.slice(2, 4); 
+  const bHex = clean.slice(4, 6);
+  const r = parseInt(rHex, 16);
+  const g = parseInt(gHex, 16);
+  const b = parseInt(bHex, 16);
+  return { r, g, b };
+}

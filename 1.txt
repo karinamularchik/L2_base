@@ -1,0 +1,20 @@
+function hasTwoCubeSums(n) {
+  const seen = new Map();
+    for (let a = 1; a ** 3 < n; a++) {
+    const a3 = a ** 3;           
+    const b3 = n - a3;          
+    const b = Math.round(Math.cbrt(b3)); 
+    if (b > a && b ** 3 === b3) {
+      const key = `${a},${b}`;   
+      seen.set(key, [a, b]);     
+    }
+  }
+  const pairs = Array.from(seen.values());
+  for (let i = 0; i < pairs.length; i++) {
+    for (let j = i + 1; j < pairs.length; j++) {
+      const all = new Set([...pairs[i], ...pairs[j]]);
+      if (all.size === 4) return true;
+    }
+  }
+  return false;
+}

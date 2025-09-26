@@ -1,0 +1,18 @@
+function longest(arr, n) {
+  const detailed = arr.map((str, i) => {
+    return {
+      value: str,
+      length: str.length,
+      index: i
+    };
+  });
+  detailed.sort((a, b) => {
+    if (b.length !== a.length) 
+    {
+      return b.length - a.length;
+    } else {
+      return a.index - b.index;
+    }
+  });
+  return detailed[n - 1].value;
+}

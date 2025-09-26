@@ -1,0 +1,11 @@
+function toWeirdCase(string) {
+   const words = string.split(' ');
+  const transformedWords = words.map(word => {
+    let transformed = '';
+    for (let i = 0; i < word.length; i++) {
+      transformed += i % 2 === 0 ? word[i].toUpperCase() : word[i].toLowerCase();
+    }
+    return transformed;
+  });
+  return transformedWords.join(' ');
+}

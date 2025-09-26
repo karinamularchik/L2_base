@@ -1,0 +1,21 @@
+function bingo(ticket, win) {
+  let count = 0;
+  for (let i = 0; i < ticket.length; i++) {
+    const pair = ticket[i];      
+    const text = pair[0];        
+    const code = pair[1];      
+    for (let j = 0; j < text.length; j++) {
+      const char = text[j];      
+      const charCode = char.charCodeAt(0); 
+      if (charCode === code) {
+        count++;    
+        break;       
+      }
+    }
+  }
+  if (count >= win) {
+    return "Winner!";
+  } else {
+    return "Loser!";
+  }
+}
